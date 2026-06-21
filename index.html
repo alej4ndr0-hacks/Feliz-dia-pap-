@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Día del Padre 💛</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #0a0a0a;
+    color: #f5e6c8;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ===== PORTADA ===== */
+  #portada {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #portada img.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  #portada .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+  }
+
+  .titulo-portada {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.3s;
+  }
+  .titulo-portada:hover { transform: translateX(-50%) scale(1.05); }
+  .titulo-portada h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: #d4a843;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+    letter-spacing: 3px;
+    border-bottom: 2px solid #d4a843;
+    padding-bottom: 6px;
+  }
+  .titulo-portada p {
+    font-size: 0.9rem;
+    color: #f5e6c8;
+    margin-top: 6px;
+    opacity: 0.8;
+    font-style: italic;
+  }
+
+  /* ===== ICONOS FLOTANTES ===== */
+  .icono-btn {
+    position: absolute;
+    cursor: pointer;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.25s, filter 0.25s;
+    user-select: none;
+  }
+  .icono-btn:hover { transform: scale(1.18) translateY(-4px); filter: drop-shadow(0 4px 12px rgba(212,168,67,0.7)); }
+
+  .icono-btn .emoji { font-size: clamp(2rem, 4vw, 3rem); }
+  .icono-btn .label {
+    font-size: 0.65rem;
+    color: #d4a843;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(0,0,0,0.6);
+    padding: 2px 7px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .icono-btn:hover .label { opacity: 1; }
+
+  /* Positions */
+  #btn-caja     { top: 18%; left: 8%; }
+  #btn-carta    { top: 15%; left: 28%; }
+  #btn-reloj    { top: 55%; right: 8%; }
+  #btn-taza     { top: 12%; right: 10%; }
+  #btn-chullito { top: 55%; left: 5%; }
+  #btn-planta   { bottom: 18%; right: 6%; }
+
+  /* ===== SECCIONES ===== */
+  .seccion {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px 100px;
+    background: #0d0d0d;
+    position: relative;
+    animation: fadeIn 0.6s ease;
+  }
+  .seccion.activa { display: flex; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .seccion img.sec-img {
+    width: 100%;
+    max-width: 700px;
+    max-height: 60vh;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(212,168,67,0.25);
+    margin-bottom: 30px;
+  }
+
+  /* ===== CARTA DECORATIVA ===== */
+  .carta-wrapper {
+    width: 100%;
+    max-width: 660px;
+  }
+
+  .carta-sobre {
+    background: linear-gradient(135deg, #1a1208, #2d1f08);
+    border: 2px solid #d4a843;
+    border-radius: 12px;
+    padding: 28px 32px;
+    text-align: center;
+    box-shadow: 0 6px 30px rgba(212,168,67,0.3);
+    transition: transform 0.4s;
+    cursor: pointer;
+  }
+  .carta-sobre:hover { transform: scale(1.02); }
+  .carta-sobre .sobre-icon { font-size: 3rem; margin-bottom: 10px; }
+  .carta-sobre p { color: #d4a843; font-style: italic; font-size: 1rem; }
+
+  .carta-contenido {
+    display: none;
+    background: linear-gradient(160deg, #1c1408, #251a0a);
+    border: 2px solid #d4a843;
+    border-radius: 12px;
+    padding: 36px 40px;
+    box-shadow: 0 8px 40px rgba(212,168,67,0.2);
+    animation: abrirCarta 0.5s ease;
+  }
+  .carta-contenido.abierta { display: block; }
+
+  @keyframes abrirCarta {
+    from { opacity: 0; transform: scaleY(0.3); }
+    to { opacity: 1; transform: scaleY(1); }
+  }
+
+  .carta-contenido h2 {
+    font-family: 'Playfair Display', serif;
+    color: #d4a843;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 1px solid #d4a84366;
+    padding-bottom: 12px;
+  }
+  .carta-contenido p {
+    color: #f0ddb0;
+    line-height: 1.85;
+    margin-bottom: 16px;
+    font-size: 0.97rem;
+  }
+  .carta-deco {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 10px 0 0;
+    opacity: 0.7;
+  }
+
+  /* ===== VIDEO ===== */
+  .sec-video {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(212,168,67,0.25);
+    margin-bottom: 30px;
+    outline: none;
+  }
+
+  /* ===== BOTÓN CORBATA ===== */
+  .btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #1a1208, #2d1f08);
+    border: 2px solid #d4a843;
+    color: #d4a843;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    padding: 14px 32px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+  .btn-volver:hover {
+    background: #d4a843;
+    color: #0d0d0d;
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(212,168,67,0.5);
+  }
+
+  /* ===== BOTÓN PERRITOS ===== */
+  .btn-perritos {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #1f0d0d, #2d1515);
+    border: 2px solid #e8776a;
+    color: #e8776a;
+    font-size: 0.95rem;
+    padding: 14px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.3s;
+  }
+  .btn-perritos:hover {
+    background: #e8776a;
+    color: #fff;
+    transform: scale(1.05);
+  }
+
+  .sec-titulo {
+    font-family: 'Playfair Display', serif;
+    color: #d4a843;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    margin-bottom: 28px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(212,168,67,0.4);
+  }
+
+  .divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4a843, transparent);
+    margin: 0 auto 28px;
+  }
+
+  .contenido-perritos {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease;
+  }
+  .contenido-perritos.visible { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- ===== PORTADA ===== -->
+<section id="portada">
+  <img class="bg" src="portada.png" alt="Portada Día del Padre">
+  <div class="overlay"></div>
+
+  <div class="icono-btn" id="btn-caja" onclick="mostrar('sec-caja')">
+    <span class="emoji">🎁</span>
+    <span class="label">Cajita</span>
+  </div>
+  <div class="icono-btn" id="btn-carta" onclick="mostrar('sec-carta')">
+    <span class="emoji">✉️</span>
+    <span class="label">Cartita</span>
+  </div>
+  <div class="icono-btn" id="btn-reloj" onclick="mostrar('sec-reloj')">
+    <span class="emoji">⌚</span>
+    <span class="label">Reloj</span>
+  </div>
+  <div class="icono-btn" id="btn-taza" onclick="mostrar('sec-taza')">
+    <span class="emoji">☕</span>
+    <span class="label">Café</span>
+  </div>
+  <div class="icono-btn" id="btn-chullito" onclick="mostrar('sec-chullito')">
+    <span class="emoji">🧢</span>
+    <span class="label">Chullito</span>
+  </div>
+  <div class="icono-btn" id="btn-planta" onclick="mostrar('sec-planta')">
+    <span class="emoji">🪴</span>
+    <span class="label">Plantita</span>
+  </div>
+
+  <div class="titulo-portada" onclick="mostrar('sec-chullito')">
+    <h1>¡Feliz Día del Padre!</h1>
+    <p>Haz click para descubrir tu sorpresa 💛</p>
+  </div>
+</section>
+
+<!-- ===== SECCIÓN 1: CAJITA ===== -->
+<section id="sec-caja" class="seccion">
+  <h2 class="sec-titulo">🎁 Para el mejor papá del mundo</h2>
+  <div class="divider"></div>
+  <img class="sec-img" src="familia_peques.jpg" alt="Familia">
+  <div class="carta-wrapper">
+    <div class="carta-contenido abierta">
+      <h2>💛 Carta para Papá</h2>
+      <p>¡Feliz Día del Padre, papá! Hoy quiero aprovechar este día para decirte desde el fondo de mi corazón que eres el mejor papá del mundo, el mejor que jamás podría existir.</p>
+      <p>Gracias, papá, porque sé que la vida no siempre ha sido fácil, pero tú siempre te aseguraste de darnos todo. Jamás permitiste que pasáramos hambre, ni que nos faltara nada, siempre pusiste nuestra felicidad y nuestro bienestar antes que cualquier otra cosa. Tu esfuerzo y tus sacrificios son cosas que valoro y admiro cada día más.</p>
+      <p>Lo que más me llena de orgullo es ver cómo te has superado. He visto de cerca cómo has cambiado para darnos lo mejor, y hoy puedo decir con total seguridad que estás en tu mejor versión, siendo ese pilar de amor, sabiduría y apoyo incondicional que siempre nos sostiene. Gracias por estar siempre ahí, por cada palabra de aliento y por no dejarnos solos nunca.</p>
+      <p>Te amo muchísimo, papá. Eres mi gran orgullo y el mejor ejemplo a seguir. ¡Que pases un día increíble!</p>
+      <div class="carta-deco">❤️ 🌟 ❤️</div>
+    </div>
+  </div>
+  <button class="btn-volver" onclick="volverInicio()">👔 Volver al inicio</button>
+</section>
+
+<!-- ===== SECCIÓN 2: CARTA DEL VIEJO ===== -->
+<section id="sec-carta" class="seccion">
+  <h2 class="sec-titulo">✉️ Una carta para mi viejo</h2>
+  <div class="divider"></div>
+  <img class="sec-img" src="familia_unida.jfif" alt="Familia Unida">
+  <div class="carta-wrapper">
+    <div class="carta-sobre" id="sobre-viejo" onclick="abrirCarta()">
+      <div class="sobre-icon">💌</div>
+      <p>Toca para abrir tu carta, papá...</p>
+    </div>
+    <div class="carta-contenido" id="contenido-viejo">
+      <h2>Una carta para mi viejo ❤️</h2>
+      <p>Papá, hoy que es el Día del Padre, no dejaba de darme vueltas en la cabeza esa canción que dice: <em>"Es un buen tipo mi viejo, que anda solo y esperando..."</em> Y me puse a pensar en todo lo que significa tenerte en mi vida.</p>
+      <p>Hoy quiero darte las gracias con el alma, papá. Miro hacia atrás y me doy cuenta de todo el peso que cargaste en tus hombros para que nosotros estuviéramos bien. Gracias porque, sin importar qué tan difícil estuviera la situación afuera, en la casa nunca nos hiciste pasar hambre, ni permitiste que nos faltara absolutamente nada. Nos diste todo lo que tenías, y lo que no tenías, saliste a buscarlo con las manos por delante y el pecho abierto por nosotros.</p>
+      <p>Siempre has sido nuestro apoyo incondicional, el que no hace ruido pero siempre está ahí cuando el mundo se pone difícil. Pero lo que más me conmueve y me llena de un orgullo que no me cabe en el pecho, es ver el hombre que eres hoy. He visto cómo has luchado con tus propias tormentas, cómo has cambiado y sanado para darnos lo mejor de ti. Hoy eres la mejor versión de ti mismo, y ver ese crecimiento tuyo es la lección de vida más hermosa que me has podido regalar.</p>
+      <p>La canción dice que tu dolor es tierno y que eres de caminar lento... pero para mí, cada uno de tus pasos ha sido el camino que me enseñó a caminar a mí.</p>
+      <p>Gracias por ser el hombre que eres, por tu nobleza, por tus silencios que cuidan y por tu amor que salva. Eres, sin duda alguna, el mejor papá que pueda existir en este mundo.</p>
+      <p style="font-weight:700; color:#d4a843;">Te amo con todo mi corazón, mi viejo. ¡Feliz día!</p>
+      <div class="carta-deco">💛 🌹 💛</div>
+    </div>
+  </div>
+  <button class="btn-volver" onclick="volverInicio()">👔 Volver al inicio</button>
+</section>
+
+<!-- ===== SECCIÓN 3: RELOJ ===== -->
+<section id="sec-reloj" class="seccion">
+  <h2 class="sec-titulo">⌚ Un mensaje especial</h2>
+  <div class="divider"></div>
+  <video class="sec-video" id="video-toreto" src="mensaje_toreto.mp4" controls></video>
+  <button class="btn-volver" onclick="volverInicio()">👔 Volver al inicio</button>
+</section>
+
+<!-- ===== SECCIÓN 4: TAZA ===== -->
+<section id="sec-taza" class="seccion">
+  <h2 class="sec-titulo">☕ Papá feliz</h2>
+  <div class="divider"></div>
+  <img class="sec-img" src="papa_feliz.jpg" alt="Papá feliz">
+  <button class="btn-volver" onclick="volverInicio()">👔 Volver al inicio</button>
+</section>
+
+<!-- ===== SECCIÓN 5: CHULLITO ===== -->
+<section id="sec-chullito" class="seccion">
+  <h2 class="sec-titulo">🧢 ¡Para el León de la casa!</h2>
+  <div class="divider"></div>
+  <video class="sec-video" id="video-leon" src="papa_leon.mp4" controls></video>
+  <button class="btn-volver" onclick="volverInicio()">👔 Volver al inicio</button>
+</section>
+
+<!-- ===== SECCIÓN 6: PLANTA ===== -->
+<section id="sec-planta" class="seccion">
+  <h2 class="sec-titulo">🪴 Familia unida</h2>
+  <div class="divider"></div>
+  <img class="sec-img" src="familia_unida.jfif" alt="Familia Unida">
+  <button class="btn-perritos" onclick="mostrarPerritos()">🐾 ¡No te olvides de nosotros! 🐾</button>
+  <div class="contenido-perritos" id="sec-perritos">
+    <img class="sec-img" style="margin-top:20px;" src="perritos.png" alt="Perritos">
+  </div>
+  <button class="btn-volver" onclick="volverInicio()">👔 Volver al inicio</button>
+</section>
+
+<script>
+// ============================================================
+// AUDIO MANAGER — un solo objeto controla todo el audio
+// Nunca hay <audio> tags en el HTML para evitar autoplay
+// ============================================================
+const AudioManager = {
+  current: null,   // Audio object actualmente sonando
+
+  _make(src, loop) {
+    const a = new Audio(src);
+    a.loop = !!loop;
+    a.preload = 'none'; // no pre-cargar
+    return a;
+  },
+
+  stopAll() {
+    if (this.current) {
+      this.current.pause();
+      this.current.currentTime = 0;
+      this.current = null;
+    }
+  },
+
+  play(src, loop) {
+    this.stopAll();
+    const a = this._make(src, loop);
+    this.current = a;
+    a.play().catch(() => {});
+  }
+};
+
+// ============================================================
+// SECCIONES
+// ============================================================
+const portada     = document.getElementById('portada');
+const allSections = document.querySelectorAll('.seccion');
+
+function pararVideos() {
+  document.querySelectorAll('video').forEach(v => {
+    v.pause();
+    v.currentTime = 0;
+  });
+}
+
+function resetUI() {
+  // Resetear carta del viejo
+  document.getElementById('sobre-viejo').style.display = 'block';
+  document.getElementById('contenido-viejo').classList.remove('abierta');
+  // Resetear perritos
+  document.getElementById('sec-perritos').classList.remove('visible');
+}
+
+function mostrar(id) {
+  // 1. Parar todo lo que suena/reproduce
+  AudioManager.stopAll();
+  pararVideos();
+  resetUI();
+
+  // 2. Ocultar portada y todas las secciones
+  portada.style.display = 'none';
+  allSections.forEach(s => s.classList.remove('activa'));
+
+  // 3. Mostrar sección pedida
+  document.getElementById(id).classList.add('activa');
+  window.scrollTo(0, 0);
+
+  // 4. Reproducir el audio/video correspondiente
+  if (id === 'sec-caja') {
+    AudioManager.play('papa_cajita.mp3', true);
+
+  } else if (id === 'sec-carta') {
+    AudioManager.play('es_un_buen_tipo_mi_viejo.mp3', true);
+
+  } else if (id === 'sec-reloj') {
+    const v = document.getElementById('video-toreto');
+    v.currentTime = 0;
+    v.play().catch(() => {});
+
+  } else if (id === 'sec-taza') {
+    AudioManager.play('mensaje_papa.mp3', false);
+
+  } else if (id === 'sec-chullito') {
+    const v = document.getElementById('video-leon');
+    v.currentTime = 0;
+    v.play().catch(() => {});
+
+  }
+  // sec-planta: sin audio hasta que presionen el botón perritos
+}
+
+function volverInicio() {
+  AudioManager.stopAll();
+  pararVideos();
+  resetUI();
+
+  allSections.forEach(s => s.classList.remove('activa'));
+  portada.style.display = 'block';
+  window.scrollTo(0, 0);
+
+  // Reproducir canción principal
+  AudioManager.play('te_quiero_papa.mp3', true);
+}
+
+function abrirCarta() {
+  document.getElementById('sobre-viejo').style.display = 'none';
+  document.getElementById('contenido-viejo').classList.add('abierta');
+}
+
+function mostrarPerritos() {
+  document.getElementById('sec-perritos').classList.add('visible');
+  AudioManager.play('perritos.mp3', false);
+}
+
+// ============================================================
+// Iniciar música principal al primer click del usuario
+// (Los navegadores bloquean autoplay hasta interacción)
+// ============================================================
+let mainStarted = false;
+document.body.addEventListener('click', function iniciarMain() {
+  if (!mainStarted) {
+    mainStarted = true;
+    // Solo iniciar si estamos en portada (ninguna sección activa)
+    const haySeccionActiva = [...allSections].some(s => s.classList.contains('activa'));
+    if (!haySeccionActiva) {
+      AudioManager.play('te_quiero_papa.mp3', true);
+    }
+  }
+}, { once: true });
+</script>
+</body>
+</html>
